@@ -1,0 +1,54 @@
+:root{
+  --brown:#5a4033; --dark:#2e211b;
+  --rose:#ff5e7e; --rose-soft:#ff92a6;
+}
+html,body{
+  margin:0;height:100%;
+  background:linear-gradient(#4a362c,#2e211b);
+  display:flex;align-items:center;justify-content:center;
+  font-family:sans-serif;color:#fff;
+  overflow:hidden;
+}
+.card{
+  width:90vw;max-width:420px;
+  height:80vh;max-height:600px;
+  perspective:1500px;
+  position:relative;
+}
+.page{
+  position:absolute;inset:0;
+  border-radius:20px;overflow:hidden;
+  transition:transform 1.2s ease;
+  box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+.front{
+  background:linear-gradient(160deg,#6b4e3f,#4a342a);
+  transform-origin:left center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px;
+}
+.inside{
+  background:linear-gradient(180deg,#4c372d,#3b2a22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:20px;
+}
+.card.open .front{transform:rotateY(-170deg);}
+.monkey{
+  width:80%;max-width:300px;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));
+}
+.heart{
+  position:absolute;width:14px;height:14px;
+  background:radial-gradient(circle at 30% 30%,var(--rose-soft),var(--rose));
+  clip-path:polygon(50% 85%,61% 74%,72% 63%,83% 51%,86% 40%,82% 29%,72% 24%,62% 26%,55% 33%,50% 38%,45% 33%,38% 26%,28% 24%,18% 29%,14% 40%,17% 51%,28% 63%,39% 74%);
+  opacity:0;
+  animation:float 6s linear forwards;
+}
+@keyframes float{
+  0%{opacity:0;transform:translateY(0) scale(.6)}
+ 10%{opacity:1}
+100%{opacity:0;transform:translateY(-110vh) scale(1.2) rotate(360deg)}
+}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.front h1{font-size:1.6em;margin-top:0.2em}
+.front p{opacity:.8;margin:0.5em 0 0}
